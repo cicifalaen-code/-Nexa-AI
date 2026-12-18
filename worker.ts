@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { Bot } from "grammy";
 import { askAI } from "./lib/ai";
 import { clearHistory, getHistory, saveTurn } from "./lib/store";
