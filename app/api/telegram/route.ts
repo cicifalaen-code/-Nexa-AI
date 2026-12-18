@@ -20,6 +20,11 @@ export async function POST(request: Request) {
   bot.command("help", async (ctx) => ctx.reply("Nexa AI adalah asisten AI pribadi melalui Telegram. Kirim pertanyaan atau instruksi dalam chat ini. Memori sesi tersimpan maksimal 24 jam jika Supabase sudah dihubungkan."));
   bot.command("id", async (ctx) => ctx.reply(`Telegram ID kamu: ${ctx.from?.id ?? "tidak tersedia"}`));
   bot.command("new", async (ctx) => {
+    const senderId = String(ctx.from?.id ?? "");
+    if (allowedIds.length && !allowedIds.includes(senderId)) {
+      await ctx.reply("Bot ini dibatasi untuk pengguna yang diizinkan.");
+      return;
+    }
     await clearHistory(ctx.chat.id);
     await ctx.reply("Memori sesi berhasil direset.");
   });
